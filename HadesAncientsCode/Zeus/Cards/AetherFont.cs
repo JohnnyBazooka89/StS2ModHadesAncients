@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 
 namespace HadesAncients.HadesAncientsCode.Zeus.Cards;
 
-[Pool(typeof(EventCardPool))]
+[Pool(typeof(TokenCardPool))]
 public class AetherFont() : HadesAncientsCard(HadesAncient.Zeus, 0, CardType.Skill, CardRarity.Token, TargetType.Self)
 {
     public override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
