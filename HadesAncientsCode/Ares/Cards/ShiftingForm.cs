@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.Models.Cards;
 
 namespace HadesAncients.HadesAncientsCode.Ares.Cards;
 
-[Pool(typeof(EventCardPool))]
+[Pool(typeof(TokenCardPool))]
 public class ShiftingForm() : HadesAncientsCard(HadesAncient.Ares, 3, CardType.Power, CardRarity.Token, TargetType.Self)
 {
     public override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
