@@ -51,5 +51,5 @@ public class Thundercall() : HadesAncientsEnchantment(HadesAncient.Zeus)
         return c.Rarity == CardRarity.Basic && c.Tags.Contains(CardTag.Defend);
     }
 
-    public override Decimal EnchantBlockAdditive(Decimal originalBlock) => DynamicVars[BlockIncreaseKey].IntValue;
+    public override decimal EnchantBlockAdditive(decimal originalBlock) => DynamicVars[BlockIncreaseKey].IntValue;
 }

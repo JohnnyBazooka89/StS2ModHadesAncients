@@ -1,6 +1,5 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -13,7 +12,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace HadesAncients.HadesAncientsCode.Artemis.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class VitalSign() : HadesAncientsRelic(HadesAncient.Artemis), IModifyDamageMultiplicativeCompatibility
+public class VitalSign() : HadesAncientsRelic(HadesAncient.Artemis)
 {
     private const string HpThresholdKey = "HpThreshold";
     private const string MoreDamagePercentKey = "MoreDamagePercent";
@@ -26,7 +25,7 @@ public class VitalSign() : HadesAncientsRelic(HadesAncient.Artemis), IModifyDama
         new(MoreDamagePercentKey, 50M)
     ];
 
-    public decimal ModifyDamageMultiplicativeCompatibility(
+    public override decimal ModifyDamageMultiplicative(
         Creature? target,
         decimal amount,
         ValueProp props,

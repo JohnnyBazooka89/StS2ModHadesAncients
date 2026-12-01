@@ -1,5 +1,4 @@
 ﻿using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
@@ -12,13 +11,13 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HadesAncients.HadesAncientsCode.Hecate.Powers;
 
-public class InfatuatedPower() : HadesAncientsPower(HadesAncient.Hecate), IModifyDamageMultiplicativeCompatibility
+public class InfatuatedPower() : HadesAncientsPower(HadesAncient.Hecate)
 {
     public override PowerType Type => PowerType.Debuff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public decimal ModifyDamageMultiplicativeCompatibility(
+    public override decimal ModifyDamageMultiplicative(
         Creature? target,
         decimal amount,
         ValueProp props,

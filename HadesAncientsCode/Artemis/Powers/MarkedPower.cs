@@ -1,5 +1,4 @@
 ﻿using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -13,13 +12,13 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HadesAncients.HadesAncientsCode.Artemis.Powers;
 
-public class MarkedPower() : HadesAncientsPower(HadesAncient.Artemis), IModifyDamageMultiplicativeCompatibility
+public class MarkedPower() : HadesAncientsPower(HadesAncient.Artemis)
 {
     public override PowerType Type => PowerType.Debuff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public decimal ModifyDamageMultiplicativeCompatibility(
+    public override decimal ModifyDamageMultiplicative(
         Creature? target,
         decimal amount,
         ValueProp props,

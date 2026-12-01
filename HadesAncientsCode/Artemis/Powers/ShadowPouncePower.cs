@@ -29,8 +29,8 @@ public class ShadowPouncePower() : HadesAncientsPower(HadesAncient.Artemis)
 
     public override bool TryModifyStarCost(
         CardModel card,
-        Decimal originalCost,
-        out Decimal modifiedCost)
+        decimal originalCost,
+        out decimal modifiedCost)
     {
         modifiedCost = originalCost;
         if (!ShouldModifyCost(card))

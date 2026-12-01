@@ -22,9 +22,9 @@ public class HotPot() : HadesAncientsRelic(HadesAncient.Hestia)
 
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
-    public override Decimal ModifyHpLostAfterOsty(
+    public override decimal ModifyHpLostAfterOsty(
         Creature target,
-        Decimal amount,
+        decimal amount,
         ValueProp props,
         Creature? dealer,
         CardModel? cardSource)

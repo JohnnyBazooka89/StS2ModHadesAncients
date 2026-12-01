@@ -1,6 +1,5 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using HadesAncients.HadesAncientsCode.Shared.Hooks;
 using MegaCrit.Sts2.Core.Combat;
@@ -17,7 +16,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace HadesAncients.HadesAncientsCode.Ares.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class MutualDestruction() : HadesAncientsRelic(HadesAncient.Ares), IModifyDamageMultiplicativeCompatibility,
+public class MutualDestruction() : HadesAncientsRelic(HadesAncient.Ares),
     ICustomRelicStringLabel
 {
     private const string HpThresholdLowHpKey = "HpThresholdLowHp";
@@ -51,7 +50,7 @@ public class MutualDestruction() : HadesAncientsRelic(HadesAncient.Ares), IModif
 
     public string CustomStringDisplayLabel => $"+{GetMoreDamagePercent()}%";
 
-    public decimal ModifyDamageMultiplicativeCompatibility(Creature? target, decimal amount, ValueProp props,
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (!props.IsPoweredAttack() || cardSource == null || (dealer != Owner.Creature && dealer != Owner.Osty))

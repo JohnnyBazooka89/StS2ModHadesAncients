@@ -1,6 +1,5 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -17,7 +16,7 @@ using MegaCrit.Sts2.Core.Rooms;
 namespace HadesAncients.HadesAncientsCode.Poseidon.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class WaveStrike() : HadesAncientsRelic(HadesAncient.Poseidon), ICardPlayResultLocationCompatibility
+public class WaveStrike() : HadesAncientsRelic(HadesAncient.Poseidon)
 {
     private int _attacksPlayed;
     private bool _isActivating;
@@ -67,11 +66,11 @@ public class WaveStrike() : HadesAncientsRelic(HadesAncient.Poseidon), ICardPlay
         }
     }
 
-    public CardLocationCompatibility ModifyCardPlayResultLocationCompatibility(
+    public override CardLocation ModifyCardPlayResultLocation(
         CardModel card,
         bool isAutoPlay,
         ResourceInfo resources,
-        CardLocationCompatibility cardLocation)
+        CardLocation cardLocation)
     {
         _pendingCardToActivate = null;
 

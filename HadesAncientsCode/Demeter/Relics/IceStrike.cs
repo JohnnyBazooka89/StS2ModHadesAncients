@@ -1,7 +1,6 @@
 using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Demeter.Powers;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -17,7 +16,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace HadesAncients.HadesAncientsCode.Demeter.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class IceStrike() : HadesAncientsRelic(HadesAncient.Demeter), IModifyDamageAdditiveCompatibility
+public class IceStrike() : HadesAncientsRelic(HadesAncient.Demeter)
 {
     private const string ChillToApplyKey = "ChillToApply";
     private const string DamageIncreaseKey = "DamageIncrease";
@@ -35,7 +34,7 @@ public class IceStrike() : HadesAncientsRelic(HadesAncient.Demeter), IModifyDama
         ..HoverTipFactory.FromPowerWithPowerHoverTips<ChillPower>()
     ];
 
-    public decimal ModifyDamageAdditiveCompatibility(
+    public override decimal ModifyDamageAdditive(
         Creature? target,
         decimal amount,
         ValueProp props,

@@ -1,4 +1,3 @@
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -91,7 +90,6 @@ public class HadesAncientsHooks
         decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPreviewMode previewMode,
         ref IEnumerable<AbstractModel> modifiers)
     {
-        bool changed = false;
         foreach (IModifyDamageToValue model in runState?.IterateHookListeners(combatState)
                      .OfType<IModifyDamageToValue>() ?? [])
         {
@@ -104,30 +102,6 @@ public class HadesAncientsHooks
                 }
 
                 amount = num;
-                changed = true;
-            }
-        }
-
-        if (changed)
-        {
-            decimal cappedDamage = decimal.MaxValue;
-            foreach (AbstractModel iterateHookListener in runState!.IterateHookListeners(combatState))
-            {
-                decimal capToCompare = AbstractModelCompatibility.ModifyDamageCap(
-                    iterateHookListener,
-                    target,
-                    props,
-                    dealer,
-                    cardSource
-                );
-                if (capToCompare < cappedDamage)
-                {
-                    cappedDamage = capToCompare;
-                    if (amount > cappedDamage)
-                    {
-                        amount = cappedDamage;
-                    }
-                }
             }
         }
 

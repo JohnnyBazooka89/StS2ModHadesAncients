@@ -1,6 +1,5 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -17,7 +16,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace HadesAncients.HadesAncientsCode.Aphrodite.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class HeartbreakStrike() : HadesAncientsRelic(HadesAncient.Aphrodite), IModifyDamageMultiplicativeCompatibility
+public class HeartbreakStrike() : HadesAncientsRelic(HadesAncient.Aphrodite)
 {
     private const string MoreDamagePercentKey = "MoreDamagePercent";
 
@@ -34,7 +33,7 @@ public class HeartbreakStrike() : HadesAncientsRelic(HadesAncient.Aphrodite), IM
         HoverTipFactory.FromPower<WeakPower>()
     ];
 
-    public decimal ModifyDamageMultiplicativeCompatibility(
+    public override decimal ModifyDamageMultiplicative(
         Creature? target,
         decimal amount,
         ValueProp props,

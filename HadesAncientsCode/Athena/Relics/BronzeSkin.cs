@@ -1,6 +1,5 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -13,7 +12,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace HadesAncients.HadesAncientsCode.Athena.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class BronzeSkin() : HadesAncientsRelic(HadesAncient.Athena), IModifyDamageMultiplicativeCompatibility
+public class BronzeSkin() : HadesAncientsRelic(HadesAncient.Athena)
 {
     private const string LessDamagePercentKey = "LessDamagePercent";
 
@@ -24,7 +23,7 @@ public class BronzeSkin() : HadesAncientsRelic(HadesAncient.Athena), IModifyDama
         new(LessDamagePercentKey, 20M)
     ];
 
-    public decimal ModifyDamageMultiplicativeCompatibility(Creature? target, decimal amount, ValueProp props,
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (target != Owner.Creature || !props.IsPoweredAttack())

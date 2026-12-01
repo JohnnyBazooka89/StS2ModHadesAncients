@@ -1,6 +1,5 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -17,7 +16,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace HadesAncients.HadesAncientsCode.Artemis.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class PressurePoints() : HadesAncientsRelic(HadesAncient.Artemis), IModifyDamageMultiplicativeCompatibility
+public class PressurePoints() : HadesAncientsRelic(HadesAncient.Artemis)
 {
     private const string MoreDamagePercentKey = "MoreDamagePercent";
 
@@ -70,7 +69,7 @@ public class PressurePoints() : HadesAncientsRelic(HadesAncient.Artemis), IModif
         }
     }
 
-    public decimal ModifyDamageMultiplicativeCompatibility(
+    public override decimal ModifyDamageMultiplicative(
         Creature? target,
         decimal amount,
         ValueProp props,

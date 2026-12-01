@@ -1,5 +1,4 @@
-﻿using HadesAncients.HadesAncientsCode.Shared.Compatibility;
-using MegaCrit.Sts2.Core.Entities.Cards;
+﻿using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Hooks;
@@ -25,13 +24,14 @@ public class PowerUtils
         decimal damage,
         ValueProp valueProp)
     {
-        return (int)ModifyDamageCompatibility.ModifyDamage(
+        return (int)Hook.ModifyDamage(
             target.CombatState!.RunState,
             target.CombatState,
             target,
             dealer,
             damage,
             valueProp,
+            null,
             null,
             ModifyDamageHookType.All,
             CardPreviewMode.None,
