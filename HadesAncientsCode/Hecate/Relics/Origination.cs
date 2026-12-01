@@ -1,7 +1,6 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Hecate.Relics.Types;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using HadesAncients.HadesAncientsCode.Shared.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -16,7 +15,7 @@ namespace HadesAncients.HadesAncientsCode.Hecate.Relics;
 
 [Pool(typeof(EventRelicPool))]
 public class Origination()
-    : HadesAncientsRelic(HadesAncient.Hecate), IArcanaRelic, IModifyDamageMultiplicativeCompatibility
+    : HadesAncientsRelic(HadesAncient.Hecate), IArcanaRelic
 {
     private const string MoreDamagePercentKey = "MoreDamagePercent";
     private const string DebuffsThresholdKey = "DebuffsThreshold";
@@ -34,7 +33,7 @@ public class Origination()
         return 14;
     }
 
-    public decimal ModifyDamageMultiplicativeCompatibility(
+    public override decimal ModifyDamageMultiplicative(
         Creature? target,
         decimal amount,
         ValueProp props,

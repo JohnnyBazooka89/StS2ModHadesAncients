@@ -1,5 +1,4 @@
 ﻿using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -9,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HadesAncients.HadesAncientsCode.Hecate.Powers;
 
-public class TormentPower() : HadesAncientsPower(HadesAncient.Hecate), IModifyDamageAdditiveCompatibility
+public class TormentPower() : HadesAncientsPower(HadesAncient.Hecate)
 {
     public override PowerType Type => PowerType.Debuff;
 
@@ -17,7 +16,7 @@ public class TormentPower() : HadesAncientsPower(HadesAncient.Hecate), IModifyDa
 
     public override PowerInstanceType InstanceType => PowerInstanceType.InstancedPerApplier;
 
-    public decimal ModifyDamageAdditiveCompatibility(
+    public override decimal ModifyDamageAdditive(
         Creature? target,
         decimal amount,
         ValueProp props,

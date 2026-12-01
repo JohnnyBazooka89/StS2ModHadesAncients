@@ -1,5 +1,4 @@
 ﻿using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
@@ -12,7 +11,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HadesAncients.HadesAncientsCode.Ares.Powers;
 
-public class WoundsPower() : HadesAncientsPower(HadesAncient.Ares), IModifyDamageAdditiveCompatibility
+public class WoundsPower() : HadesAncientsPower(HadesAncient.Ares)
 {
     public override PowerType Type => PowerType.Debuff;
 
@@ -38,7 +37,7 @@ public class WoundsPower() : HadesAncientsPower(HadesAncient.Ares), IModifyDamag
         return Task.CompletedTask;
     }
 
-    public decimal ModifyDamageAdditiveCompatibility(
+    public override decimal ModifyDamageAdditive(
         Creature? target,
         decimal amount,
         ValueProp props,

@@ -1,6 +1,5 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -13,7 +12,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace HadesAncients.HadesAncientsCode.Aphrodite.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class DifferentLeague() : HadesAncientsRelic(HadesAncient.Aphrodite), IModifyDamageAdditiveCompatibility
+public class DifferentLeague() : HadesAncientsRelic(HadesAncient.Aphrodite)
 {
     private const string LessDamageKey = "LessDamage";
 
@@ -24,7 +23,7 @@ public class DifferentLeague() : HadesAncientsRelic(HadesAncient.Aphrodite), IMo
         new(LessDamageKey, 3M)
     ];
 
-    public decimal ModifyDamageAdditiveCompatibility(Creature? target, decimal amount, ValueProp props, Creature? dealer,
+    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay)
     {
         if (target != Owner.Creature || !props.IsPoweredAttack())

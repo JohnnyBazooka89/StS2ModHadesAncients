@@ -1,6 +1,5 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,7 +14,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace HadesAncients.HadesAncientsCode.Aphrodite.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class ShamelessAttitude() : HadesAncientsRelic(HadesAncient.Aphrodite), IModifyDamageMultiplicativeCompatibility
+public class ShamelessAttitude() : HadesAncientsRelic(HadesAncient.Aphrodite)
 {
     private const string HpThresholdKey = "HpThreshold";
 
@@ -26,7 +25,7 @@ public class ShamelessAttitude() : HadesAncientsRelic(HadesAncient.Aphrodite), I
         new(HpThresholdKey, 50M)
     ];
 
-    public decimal ModifyDamageMultiplicativeCompatibility(Creature? target, decimal amount, ValueProp props,
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (!props.IsPoweredAttack() || cardSource == null || (dealer != Owner.Creature && dealer != Owner.Osty))

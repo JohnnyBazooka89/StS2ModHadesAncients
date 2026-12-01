@@ -1,6 +1,5 @@
 using BaseLib.Patches.Localization;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -16,7 +15,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HadesAncients.HadesAncientsCode.Dionysus.Powers;
 
-public class FestiveFogPower() : HadesAncientsPower(HadesAncient.Dionysus), IModifyDamageMultiplicativeCompatibility,
+public class FestiveFogPower() : HadesAncientsPower(HadesAncient.Dionysus),
     IAddDumbVariablesToPowerDescription
 {
     private const decimal DamageTakenIncreaseDefaultValue = 40;
@@ -53,9 +52,9 @@ public class FestiveFogPower() : HadesAncientsPower(HadesAncient.Dionysus), IMod
         );
     }
 
-    public Decimal ModifyDamageMultiplicativeCompatibility(
+    public override decimal ModifyDamageMultiplicative(
         Creature? target,
-        Decimal amount,
+        decimal amount,
         ValueProp props,
         Creature? dealer,
         CardModel? cardSource,
@@ -64,7 +63,7 @@ public class FestiveFogPower() : HadesAncientsPower(HadesAncient.Dionysus), IMod
         if (!props.IsPoweredAttack() || dealer == target)
             return 1M;
 
-        Decimal multiplier = 1M;
+        decimal multiplier = 1M;
 
         if (dealer == Owner)
         {

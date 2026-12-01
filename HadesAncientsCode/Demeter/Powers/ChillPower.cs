@@ -1,7 +1,6 @@
 using BaseLib.Cards.Variables;
 using BaseLib.Patches.Localization;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -16,8 +15,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HadesAncients.HadesAncientsCode.Demeter.Powers;
 
-public class ChillPower() : HadesAncientsPower(HadesAncient.Demeter), IModifyDamageAdditiveCompatibility,
-    IAddDumbVariablesToPowerDescription
+public class ChillPower() : HadesAncientsPower(HadesAncient.Demeter), IAddDumbVariablesToPowerDescription
 {
     private const decimal DamageReductionPerStackDefaultValue = 1M;
     private const string DamageReductionPerStackKey = "DamageReductionPerStack";
@@ -44,7 +42,7 @@ public class ChillPower() : HadesAncientsPower(HadesAncient.Demeter), IModifyDam
         );
     }
 
-    public decimal ModifyDamageAdditiveCompatibility(
+    public override decimal ModifyDamageAdditive(
         Creature? target,
         decimal amount,
         ValueProp props,

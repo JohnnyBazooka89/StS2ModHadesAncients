@@ -1,6 +1,5 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
@@ -39,8 +38,8 @@ public class WeedOut()
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
-        await DamageCmdCompatibility
-            .FromCard(DamageCmd.Attack(DynamicVars.Damage.BaseValue), this, cardPlay)
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .Execute(choiceContext);
 
@@ -59,12 +58,12 @@ public class WeedOut()
 
         foreach (CardModel cardToExhaust in cardsToExhaust)
         {
-            await CardCmdCompatibility.Exhaust(choiceContext, cardToExhaust);
+            await CardCmd.Exhaust(choiceContext, cardToExhaust);
             if (cardToExhaust.Pile?.Type != PileType.Exhaust)
                 return;
 
-            await DamageCmdCompatibility
-                .FromCard(DamageCmd.Attack(DynamicVars.Damage.BaseValue), this, cardPlay)
+            await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+                .FromCard(this, cardPlay)
                 .Targeting(cardPlay.Target)
                 .Execute(choiceContext);
             await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, null);

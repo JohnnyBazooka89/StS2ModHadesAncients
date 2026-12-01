@@ -1,7 +1,6 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Hecate.Relics.Types;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -18,7 +17,7 @@ using MegaCrit.Sts2.Core.Rooms;
 namespace HadesAncients.HadesAncientsCode.Hecate.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class Night() : HadesAncientsRelic(HadesAncient.Hecate), IArcanaRelic, ICardPlayResultLocationCompatibility
+public class Night() : HadesAncientsRelic(HadesAncient.Hecate), IArcanaRelic
 {
     private int _attacksPlayed;
     private bool _isActivating;
@@ -75,11 +74,11 @@ public class Night() : HadesAncientsRelic(HadesAncient.Hecate), IArcanaRelic, IC
         return 10;
     }
 
-    public CardLocationCompatibility ModifyCardPlayResultLocationCompatibility(
+    public override CardLocation ModifyCardPlayResultLocation(
         CardModel card,
         bool isAutoPlay,
         ResourceInfo resources,
-        CardLocationCompatibility cardLocation)
+        CardLocation cardLocation)
     {
         _pendingCardToActivate = null;
 

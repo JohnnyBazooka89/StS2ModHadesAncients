@@ -1,6 +1,5 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -16,7 +15,7 @@ using MegaCrit.Sts2.Core.Rooms;
 namespace HadesAncients.HadesAncientsCode.Hestia.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class FlameStrike() : HadesAncientsRelic(HadesAncient.Hestia), ICardPlayResultLocationCompatibility
+public class FlameStrike() : HadesAncientsRelic(HadesAncient.Hestia)
 {
     private int _charges;
     private CardModel? _pendingCardToActivate;
@@ -43,11 +42,11 @@ public class FlameStrike() : HadesAncientsRelic(HadesAncient.Hestia), ICardPlayR
         new CardsVar(3)
     ];
 
-    public CardLocationCompatibility ModifyCardPlayResultLocationCompatibility(
+    public override CardLocation ModifyCardPlayResultLocation(
         CardModel card,
         bool isAutoPlay,
         ResourceInfo resources,
-        CardLocationCompatibility cardLocation)
+        CardLocation cardLocation)
     {
         _pendingCardToActivate = null;
 

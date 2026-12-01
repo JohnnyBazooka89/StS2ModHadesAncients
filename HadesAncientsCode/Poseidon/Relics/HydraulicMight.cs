@@ -1,6 +1,5 @@
 ﻿using BaseLib.Utils;
 using HadesAncients.HadesAncientsCode.Shared.Abstracts;
-using HadesAncients.HadesAncientsCode.Shared.Compatibility;
 using HadesAncients.HadesAncientsCode.Shared.Enums;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -13,7 +12,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace HadesAncients.HadesAncientsCode.Poseidon.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class HydraulicMight() : HadesAncientsRelic(HadesAncient.Poseidon), IModifyDamageMultiplicativeCompatibility
+public class HydraulicMight() : HadesAncientsRelic(HadesAncient.Poseidon)
 {
     private const string TurnsKey = "Turns";
 
@@ -24,7 +23,7 @@ public class HydraulicMight() : HadesAncientsRelic(HadesAncient.Poseidon), IModi
         new(TurnsKey, 2M)
     ];
 
-    public decimal ModifyDamageMultiplicativeCompatibility(
+    public override decimal ModifyDamageMultiplicative(
         Creature? target,
         decimal amount,
         ValueProp props,
