@@ -40,7 +40,8 @@ public sealed class FrostyVeneer() : HadesAncientsRelic(HadesAncient.Demeter)
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         return !CombatManager.Instance.IsInProgress || target != Owner.Creature
             ? amount

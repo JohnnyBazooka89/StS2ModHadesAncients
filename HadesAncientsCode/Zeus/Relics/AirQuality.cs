@@ -28,7 +28,8 @@ public class AirQuality() : HadesAncientsRelic(HadesAncient.Zeus)
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         return (dealer != Owner.Creature && dealer != Owner.Osty) || target == Owner.Creature ||
                !props.IsPoweredAttack() || amount < 1M ||

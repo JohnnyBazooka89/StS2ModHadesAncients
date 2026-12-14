@@ -27,7 +27,8 @@ public class HotPot() : HadesAncientsRelic(HadesAncient.Hestia)
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         return target != Owner.Creature ? amount : Math.Max(0M, amount - DynamicVars[HpLossReductionKey].BaseValue);
     }
