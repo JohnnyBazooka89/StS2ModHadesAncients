@@ -55,7 +55,7 @@ public class GlamourGain() : HadesAncientsRelic(HadesAncient.Aphrodite), IAfterA
         if (amount == 0M || applier != Owner.Creature || !Owner.Creature.CombatState!.Enemies.Contains(power.Owner) ||
             power.GetTypeForAmount(amount) != PowerType.Debuff || UsedThisTurn)
             return;
-        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
+        await ActivateEffectAsync();
     }
 
     private async Task ActivateEffectAsync()
